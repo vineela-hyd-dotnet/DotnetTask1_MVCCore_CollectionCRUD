@@ -1,0 +1,26 @@
+﻿@model Product
+<form asp-controller="Product" asp-action="DisplayProductById" method="post">
+    <table>
+        <tr>
+      <td><label for="Id">Enter Product Id</label></td>
+            <td><input asp-for="Id" /></td>
+
+        </tr>
+        <tr>
+            <td><button type="submit" value="submit">Display</button></td>
+        </tr>
+    </table>
+</form>
+<br>
+
+@if (Model != null)
+{
+    <h3>Product Details </h3>
+   
+    <label asp-for="Id">Product ID :@Model.Id</label><br />
+        <label asp-for="Name"> Product Name : @Model.Name</label><br />
+          <label asp-for="Price"> Product Price : @Model.Price</label>
+
+}
+<br />
+<a asp-action="Index" asp-controller="Product">Back To Products Menu</a>

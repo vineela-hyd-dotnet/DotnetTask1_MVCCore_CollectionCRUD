@@ -1,0 +1,28 @@
+﻿@model Product;
+<form asp-action="AddNewProduct" asp-controller="Product" method="post">
+    <table>
+        <tr>
+            <td><label for="Id">Enter Product Id</label></td>
+            <td><input asp-for="Id" /></td>
+
+        </tr>
+        <tr>
+            <td><label for="Name">Enter Product Name</label></td>
+            <td><input asp-for="Name" /></td>
+        </tr>
+        <tr>
+            <td><label for="Price">Enter Product Price</label></td>
+            <td><input asp-for="Price" /></td>
+        </tr>
+
+        <tr>
+            <td><button type="submit" value="submit">Add</button></td>
+        </tr>
+    </table>
+</form>
+
+@if (Model != null)
+{
+    <h3>Product Added Successfully </h3>
+}
+<a asp-action="Index" asp-controller="Product">Back To Products Menu</a>
